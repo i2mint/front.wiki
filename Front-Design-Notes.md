@@ -12,9 +12,15 @@ Starting with a set of python functions, we want to automatically generate:
 * `ui`, a graphical user interface that will interact with the services
 * `deploy`, a deployment container/process -- that is, something that can then be shared with others so they can try the UI out.
 
-
 ![image](https://user-images.githubusercontent.com/1906276/148126292-5ad88b74-7b19-46cf-aedf-ea5797073805.png)
 
+## Notes
+
+We said `py2http` to keep it concrete, but this part could be replaced with `py2service` since we'd like to separate the `http` concern as well. The need here is primarily to be able to get an equivalent form of the python functionality to run somewhere else, and a secondary want can also be to not expose the python code. We solve both these goals here by creating an http service that forwards calls to python. 
+
+The same needs could be solved differently though. For example, CLI are sometimes used as an intermediate interface, or RPC (e.g. protobuf), or various ways to make JS call, or be created from, python
+(see [this](https://www.infoworld.com/article/3209651/how-to-convert-python-to-javascript-and-back-again.html)) 
+which can be useful for scalability.
 
 # Appendix
 
