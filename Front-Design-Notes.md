@@ -22,7 +22,35 @@ The same needs could be solved differently though. For example, CLI are sometime
 (see [this](https://www.infoworld.com/article/3209651/how-to-convert-python-to-javascript-and-back-again.html)) 
 which can be useful for scalability.
 
+
+# Dated
+
+
+## 2022-01-05
+
+Get from functions to browser based UI semi-automatically, where:
+- Service (web or js) is a separate concern — minimum: a front-ender can just use the web-service part of the app
+- Service has a spec (like OpenAPI spec), so that language-binders can easily be made
+Input/Output trans (io casting?) is separate and has boilerplate-reducing tooling (e.g. arg-name and type mapping), so that backend functions can be "pure" (no trace of the web-service or UI concerns)
+
+Proposal: Use https://github.com/i2mint/front as to aggregate code, discussions, tools, as well as issues and wikis. 
+front is now tied closely to streamlit, but the goal is that the ui be made as a replaceable layer/plugin just as flask, bottle and aiohttp are plugins for py2http. 
+
+Our stuff on getting web-services from python functions:
+- The new way: https://github.com/i2mint/py2http (see Steve and Valentin)
+- A small "quick" layer on it: https://github.com/otosense/qh
+- Older version: https://github.com/thorwhalen/py2api
+
+Our stuff on getting UIs from python function
+- python to streamlit UI app: https://github.com/i2mint/front
+- DAG to app using streamlit: https://github.com/i2mint/dagapp
+- python to dash UI app: https://github.com/i2mint/py2dash
+
+Tool to (apparently) go from python functions (that are pydantic-typed) to UI, but with separable layers (web-service and web-service-specification (like OpenAPI?)): https://github.com/ml-tooling/opyrator
+
+
 # Appendix
+
 
 ## Graphviz for main architecture graph
 
