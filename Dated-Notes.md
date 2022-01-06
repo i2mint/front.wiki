@@ -1,3 +1,17 @@
+# TW 2021-01-06
+
+Sprint proposal: Select a few existing apps that we have business-logic python code for, and buildup the tools to recreate their functionality semi-automatically, from the core python code.
+
+Further notes/tasks:
+- Note I said "functionality". This does not mean `front` needs to reproduce the same UI elements, layout, etc; 
+it just needs to allow a user to complete the same user story through UI elements
+- Ideally: Write user story tests for the (functionality of the) selected apps
+- Select a priority/central app to start with, keeping in mind that the tools should work for the others too
+- Time-box all efforts and take note of the difficulties/complexities, their reasons, possible solutions...
+- Simplify the apps just enough to make the sprint feasible
+
+
+
 
 # TW 2021-01-05
 
