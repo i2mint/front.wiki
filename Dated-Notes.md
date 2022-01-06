@@ -1,6 +1,8 @@
 # TW 2021-01-06
 
-Sprint proposal: Select a few existing apps that we have business-logic python code for, and buildup the tools to recreate their functionality semi-automatically, from the core python code.
+## Sprint proposal
+
+Select a few existing apps that we have business-logic python code for, and buildup the tools to recreate their functionality semi-automatically, from the core python code.
 
 Further notes/tasks:
 - Note I said "functionality". This does not mean `front` needs to reproduce the same UI elements, layout, etc; 
@@ -10,7 +12,45 @@ it just needs to allow a user to complete the same user story through UI element
 - Time-box all efforts and take note of the difficulties/complexities, their reasons, possible solutions...
 - Simplify the apps just enough to make the sprint feasible
 
+## Related
 
+As always, central to our effort here is `wrapped_obj = wrap_this(obj, wrapping_specs)`. 
+
+For example, `opyrator` wants us to express what we need [as a function](https://github.com/ml-tooling/opyrator#compatible-functions) taking a single annotated 
+`pydantic.BaseModel` input with an annotated return value also of the `pydantic.BaseModel` type. 
+(Contrast this with a `flask` webservice that needs to take a `Request` object and return a `Response` object.)
+
+Our point of departure is a set of python objects (say, sorta without loss of generality), some functions, 
+that **should** (because it's a good principle) have been written without web-services, CLIs, or UIs in mind. 
+
+How do we get to what `opyrator` wants? By writing separate code to get us there. 
+
+How do we minimize boilerplate in doing so, and do so in a consistent and uniform manner? 
+By trying to extract as many [declarative](https://en.wikipedia.org/wiki/Declarative_programming) aspects as possible.
+
+For the `opyrator` target, I propose we use 
+[i2.wrapper](https://github.com/i2mint/i2/blob/80502743e55fa44eb3e652f438595256be40cd73/i2/wrapper.py#L163)
+to make source functions into a [opyrator compatible function](https://github.com/ml-tooling/opyrator#compatible-functions). 
+
+This will require setting up input/output translation logic. See [i2.io_trans](https://github.com/i2mint/i2/blob/master/i2/io_trans.py), 
+[i2.routing_forest](https://github.com/i2mint/i2/blob/master/i2/routing_forest.py) 
+and [i2.switch_case_tree](https://github.com/i2mint/i2/blob/master/i2/switch_case_tree.py) for tools that can help doing this. 
+
+We should familiarize ourselves with `pydantic` since it is an extremely popular package currently 
+(though I do have reservations, mentioned below -- perhaps we can "datafy" that aspect too, 
+meaning express the parameters of the `pydantic` objects in builtin python, and construct `pydantic` objects 
+from there (allowing us to switch to a different container if we wish)). 
+
+I've made some light `pydantic` like efforts in the past, in an effort to solve problems such as
+- centralization of types, their names, their description
+- add extra constraints to builtin types
+- data validation (seeded here [viable](https://github.com/otosense/viable/))
+- data generation (for testing) (see [forged](https://github.com/otosense/forged/) and [hum](https://github.com/otosense/hum/))
+
+To mention a few: 
+[i2.itypes](https://github.com/i2mint/i2/blob/3f078bea57ec7338bdf6dab727f6ed4a4300f780/i2/itypes.py#L1), 
+and (intended to be a ledger for types used in audio recognition)
+[atypes](https://github.com/otosense/atypes/).
 
 
 # TW 2021-01-05
