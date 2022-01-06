@@ -43,7 +43,12 @@ At least it allows us to not reinvent that long language, and the heaviness only
 - bottle
 - aiohttp
 
-https://github.com/ml-tooling/opyrator#examples
+## Misc
+
+Here are some good [examples](https://github.com/ml-tooling/opyrator#examples) for `opyrator` usage. 
+The "playground" and "demos" didn't work for me, but the "Run this demo on your machine (click to expand...)" instructions did work for me (I tried the "Question Answering" one). 
+
+
 
 
 
