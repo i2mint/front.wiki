@@ -1,3 +1,120 @@
+# TW 2021-01-07
+
+## USTDD: User Story Driven Development
+
+Consider the two user stories:
+* As a user, I can make an audio classification model trained on tagged audio data (and get confirmation that it's been done)
+* As a user, I can run an audio classification model on some input audio
+
+Here's some vacuously working code:
+
+```python
+DFLT_MODEL = lambda *args, **kwargs: "catch_all_tag"  # this model systematically returns a catch all tag
+DFLT_TRAINER = lambda *args, **kwargs: DFLT_MODEL  # this model 
+DFLT_WITH_MODEL_ACTION = lambda *args, **kwargs: print("Done")
+
+def train_audio_classification_model(
+    audio, annotations, trainer=DFLT_TRAINER, with_model_action=DFLT_WITH_MODEL_ACTION, 
+):
+    audio = select_audio(...)
+    annotation = select_annotations(...)
+    model = trainer(audio, annotations)
+    return with_model_action(model)
+
+def run_model(audio, model):
+    model = get_model(model)
+    return model(audio)
+```
+
+From there, we want to be able to make and test alternative "fronts" (dispatches, interfaces, apps) 
+for the user actions needed in in the user story, and test user story with these alternative fronts. 
+
+Let's  on the `train_audio_classification_model` user story. 
+
+```python
+user_story_func = train_audio_classification_model
+```
+
+### action functions
+
+The "action functions" 'train_audio_classification_model' uses, could be explicitly imported and specified:
+
+```python
+action_funcs = [select_audio, select_annotations, trainer, with_model_action] 
+```
+
+But if user story functions are required to be simple enough 
+(e.g. only function calls, or function calls an assignments of returned values)
+these could be extracted from the user_story_func itself (through AST)
+Alternatively, we could user story in with some custom object that makes the requred action functions 
+easier to extract.
+
+### test the user story with data ...
+
+```python
+import pytest
+core_tester = pytest.mark.parametrize(...)
+core_test = core_tester(user_story_func)
+```
+
+### make web-service for needed user story actions
+
+```python
+ws = dispatch(action_funcs, kind='webservice')
+```
+
+The `ws` object here could have stuff like `ws.action_funcs_openapi_specs`, `ws.run()`, etc.
+
+### deploy/publish the webservice
+
+```python
+deployed_ws = publish(ws, ...)
+```
+
+This `deployed_ws` could be the same as (or contain) `ws`, but 
+with extra info about the deployment/publication
+
+### make python binders from that 
+
+```python
+ws_action_funcs = dispatch(
+    deployed_ws, kind='webservice_binders'
+)
+```
+
+### and test the user story with web-service
+
+Make a user_story_func version that uses the webservice through the language binders
+That is, it uses the same code (text) as user_story_func, but sources it's action functions 
+from `ws_action_funcs` (monkey-patching?)
+
+Test it (with the same user story test, but using the `ws_action_funcs` function)
+
+```python
+ws_user_story_func = monkey_patch(user_story_func, ws_action_funcs)
+ws_test = core_tester(ws_user_story_func)
+```
+
+### make UI for action functions (uses dispatched/published web-service)
+
+```python
+ui = dispatch(action_funcs, kind='ui')
+```
+
+### using selenium, and ui (or deployed_ui), translate action_funcs to their ui equivalents
+
+```python
+ui_action_funcs = dispatch(ui, kind='webservice_binders')
+```
+
+### make a ui version of the user story and test it
+
+```python
+ui_user_story_func = monkey_patch(user_story_func, ui_action_funcs)
+ui_test = core_tester(ui_user_story_func)
+```
+
+
 # TW 2021-01-06
 
 ## Sprint proposal
