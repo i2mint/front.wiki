@@ -52,6 +52,15 @@ To mention a few:
 and (intended to be a ledger for types used in audio recognition)
 [atypes](https://github.com/otosense/atypes/).
 
+There are some tools out there to infer types. 
+Some of these do so by running code monitoring what functions are called and with what argument (types). 
+This means that we can get help annotating functions in-so-far as we have test coverage!
+Quite a positive alignment, since it motivates us further to cover code with tests. 
+
+There's some code in [i2.footprints](https://i2mint.github.io/i2/_modules/i2/footprints.html#Tracker) 
+that does some of this "dynamic monitoring" of code, but 
+(1) the initial motivation of footprints was different (2) it's only at the POC level, 
+and (3) there's third party code out there that might be more fitted for our purpose.
 
 # TW 2021-01-05
 
