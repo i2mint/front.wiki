@@ -1,4 +1,4 @@
-# TW 2021-01-07
+# TW 2022-01-07
 
 ## USTDD: User Story Driven Development
 
@@ -115,7 +115,7 @@ ui_test = core_tester(ui_user_story_func)
 ```
 
 
-# TW 2021-01-06
+# TW 2022-01-06
 
 ## Sprint proposal
 
@@ -179,7 +179,7 @@ that does some of this "dynamic monitoring" of code, but
 (1) the initial motivation of footprints was different (2) it's only at the POC level, 
 and (3) there's third party code out there that might be more fitted for our purpose.
 
-# TW 2021-01-05
+# TW 2022-01-05
 
 [opyrator](https://github.com/ml-tooling/opyrator) 
 uses [fastapi](https://fastapi.tiangolo.com/) for its http service needs. 
