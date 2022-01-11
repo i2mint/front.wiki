@@ -1,3 +1,22 @@
+# TW 2022-01-10
+
+Some utils to seed the py_to_pydantic effort: https://github.com/i2mint/front/blob/cd2c073ed5308c483619d722077f32e0d1404b43/front/scrap/py2pydantic.py#L2
+
+To do this:
+
+```python
+>>> from i2.tests.objects_for_testing import formula1
+>>> test_func_to_pyd_model_of_inputs(formula1)
+>>> pyd_model = func_to_pyd_model_of_inputs(formula1)
+>>> pyd_model
+<class 'pydantic.main.formula1'>
+>>> from i2 import Sig
+>>> Sig(formula1)
+<Sig (w, /, x: float, y=1, *, z: int = 1)>
+>>> Sig(pyd_model)
+<Sig (*, w: Any, x: float, z: int = 1, y: int = 1) -> None>
+```
+
 # TW 2022-01-07
 
 ## USTDD: User Story Driven Development
