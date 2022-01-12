@@ -1,3 +1,17 @@
+# TW 2022-01-12
+
+Major refactor of [front](https://github.com/i2mint/front). 
+Moved most of it's contents to [streamlitfront](https://github.com/i2mint/streamlitfront) and 
+[opyratorfront](https://github.com/i2mint/opyratorfront), 
+adapting readmes, setup.cfg and "tests" accordingly. 
+
+All three CIs pass.
+
+Note that the tests are cursory. Only unit tests or placeholders to verify dependencies. 
+**TODO: Think of different ways to test** (quicker but deeper for now, and what a more significant test tool might look like in the future
+-- see the section on "User Story Test Driven Development" below)
+
+
 # TW 2022-01-10
 
 Some utils to seed the py_to_pydantic effort: https://github.com/i2mint/front/blob/cd2c073ed5308c483619d722077f32e0d1404b43/front/scrap/py2pydantic.py#L2
@@ -19,7 +33,7 @@ To do this:
 
 # TW 2022-01-07
 
-## USTDD: User Story Driven Development
+## USTDD: User Story Test Driven Development
 
 Consider the two user stories:
 * As a user, I can make an audio classification model trained on tagged audio data (and get confirmation that it's been done)
