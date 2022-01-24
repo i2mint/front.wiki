@@ -53,6 +53,19 @@ but there is more (find awesome lists for example).
 
 ![image](https://user-images.githubusercontent.com/1906276/150850160-49b588b1-a9b6-4f96-a8a5-beeee2ca9c51.png)
 
+## User story notes
+
+An analyst/data_scientists makes a notebook that solves a client's user story. It works on her machine, but now has to share it with 
+someone else. That someone else could be: 
+* Charlie, a client-facing engineer (employee of same company) that doesn't know too much python, has some basic python tools on his computer, but doesn't maintain the necessary python tools for all that the analyst uses. 
+* Oscar, a non-engineer employee who is client facing. 
+* Zulu, a client. She might be anonymous, or might be collaborating with her. But unlike Charlie and Oscar, she is not an employee, so need to be careful of the code we share, how ugly and buggy what we share is, what tracebacks are shown when there's exceptions, etc. Also, authentication might be necessary.
+
+So:
+* Charlie can use a notebook, but would be better if it came with a docker container and/or webservice to avoid many installation differentials. 
+* Oscar needs to use a GUI (with docker or web-service behind). He would use the new GUI before any client sees it.
+* Zulu should use a GUI (backed by docker, local web-service, or remote web-service depending on the case)
+
 
 # TW 2022-01-12
 
