@@ -1,3 +1,59 @@
+# TW 2022-01-24
+
+## State, caching, and problems in translating the analysts' code into a GUI
+
+Data scientists natural workflow happens in a notebook. 
+Data is pulled and transformed, models learned, results visualized, and in the middle of all that, 
+instances created and values assigned to variables. 
+The state aspect exists, but is invisible: It's taken care of by `locals()` -- the `dict` that takes care of storing variable values -- 
+as well as the `In` and `Out` `dict`s that store input and output cell code. 
+
+_Side note 1: state is actually not completely invisible, just not "apparent" most of the time; but state does come and bite 
+notebook-dwellers in the behind quite regularly, creating all kinds of WTF havoc. 
+Still, the benefits of notebook development are worth that cost._
+
+_Side note 2: We can do a lot more with `locals, In, and Out` to help reduce the boilerplate in `notebook-to-rest-of-the-world` efforts
+(to gui, but also to clean python modules, tests, documentation...)_
+
+For the backend and frontend engineers, _state_ is not an invisible problem
+(I blame the immaturity of tech). 
+So how do we bridge the gap?
+The notebook-dwellers can be taught some better habits, but the state concern shouldn't infect theirs
+(that would be a violation of SoC), so that's only a partial solution. 
+
+What we'd like are tools to semi-automatically reshape/layer the analysts' user story into the backend/frontend context.
+
+Ideas:
+* Allow multiple steps to be bundled into one stateless unit. Relevant; [graphQL](https://graphql.org/), [meshed](https://i2mint.github.io/meshed/), ...
+* Enable client side caching
+* Enable sessions in http services
+* Have more powerful state managers in GUI code (relevant; [scoped access](https://github.com/i2mint/front/issues/6))
+
+
+## More notes
+
+With `py2http2py` we have:
+
+![image](https://user-images.githubusercontent.com/1906276/150847696-69440d26-a1dd-4e2e-a44b-6aa9ae63c377.png)
+
+Having tools that allow one to easily add caching 
+(using builtin `functools.cached_properties` and `functools.lru_cache`, or third party like `cachetools`) can help to 
+create "session controllers" that have less "re-computation waste". 
+
+Further, `py2http2py` could be made to dispatch only SOME of its objects transformed to webservice clients (wrapped in a python interface), and others could be left as the original python. If we do this we'd to have tools that help us analyze/manage/validate dependencies.
+
+![image](https://user-images.githubusercontent.com/1906276/150848559-c01f91d0-b46a-4ea2-9d76-da2989b826f0.png)
+
+We're solving the "python to GUI" problem by explicitly (e.g. `py -> ws -> wspy -> streamlit`) or implicitly (e.g. `py -> streamlit`) 
+dispatching python functions to an http service that will be used in the GUI, but there are other options to port python 
+functionalities to the GUI context.  There are "interpreter" solutions to allow subsets of python to run in the browser or 
+"translator" solution that will produce standard JS code from python.
+See for example, [this article](https://www.infoworld.com/article/3209651/how-to-convert-python-to-javascript-and-back-again.html), 
+but there is more (find awesome lists for example).
+
+![image](https://user-images.githubusercontent.com/1906276/150850160-49b588b1-a9b6-4f96-a8a5-beeee2ca9c51.png)
+
+
 # TW 2022-01-12
 
 Major refactor of [front](https://github.com/i2mint/front). 
