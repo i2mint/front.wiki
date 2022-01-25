@@ -66,6 +66,18 @@ So:
 * Oscar needs to use a GUI (with docker or web-service behind). He would use the new GUI before any client sees it.
 * Zulu should use a GUI (backed by docker, local web-service, or remote web-service depending on the case)
 
+## the constant need for meshed
+
+See [notebook here](https://git.otosense.ai/thor/notebooks/-/blob/master/tw/700%20-%20meshed%20-%20dags.ipynb#Example:-An-audio-outliers-train-test-story) --> search for "audio outliers".
+
+A few highlights of the notebook
+
+![image](https://user-images.githubusercontent.com/1906276/150895404-6bcea305-3c37-4e0b-a3a7-97c8a9f1921b.png)
+
+![image](https://user-images.githubusercontent.com/1906276/150895433-149e0e16-0b34-4fa2-b667-68fbfdccab8b.png)
+
+![image](https://user-images.githubusercontent.com/1906276/150895475-8b7c504f-8700-435d-bc64-976cae5a9e6e.png)
+
 
 # TW 2022-01-12
 
