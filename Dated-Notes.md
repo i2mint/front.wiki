@@ -1,3 +1,29 @@
+# TW 2022-01-25
+
+## Using persistence to flatten navigation
+
+One more time, the design pattern I'm proposing is that when you need to dispatch a function like
+
+```python
+train(learner, data)
+```
+
+where learner and data are complex python objects, you do it by creating three components:
+* CRUD for learners
+* CRUD for data
+* train component, which points to the learner and data CRUD components to get its inputs
+
+The CRUD components are made of two parts
+* For the creation of the object: A specific UI component
+* For all other CRUD operations: A (py2)store that can handle the type of objects being made
+
+Sometimes the creation will itself require some complex object inputs. For example, the case of model in:
+run(model, data)
+But a model is just the output of `train(learner, data)`, so we fall back on the train component, 
+which in turn relies on the learner and data components. 
+
+
+
 # SH 2022-01-24
 
 ## General state concerns for client-server applications
