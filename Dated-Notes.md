@@ -1,3 +1,31 @@
+# TW 2022-03-23
+
+Let's write a use case with a minimal `store_here = do_this(with_this, and_this,...)` language:
+
+```python
+from meshed.makers import code_to_dag
+
+@code_to_dag
+def use_case():
+    stream = get_wf(data_src, user, pwd)
+    chunks = chunker(stream)
+    model = learn_model(learner, chunks)
+    results = apply_model(model, stream)
+```
+
+`use_case` is now a working object that can be viewed and run, therefore tested.
+The default functions (usually representing user actions or use case steps)
+are just placeholders, but one can then "inject" the actual functions that should be used.
+This means that we can test the use case with backend functions, webservice functions, 
+and/or GUI functions.
+
+```python
+use_case.dot_digraph()
+```
+
+<img width="286" alt="image" src="https://user-images.githubusercontent.com/1906276/159779258-60363d58-9a36-40c9-bc6b-37cc56269b38.png">
+
+
 # TW 2022-01-25
 
 ## Using persistence to flatten navigation
