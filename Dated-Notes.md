@@ -1,3 +1,41 @@
+# TW 2022-08-03
+
+## proposal for user friendly crudify layer
+
+```python
+from dataclasses import dataclass, make_dataclass
+from i2 import Sig
+from front.crude import prepare_for_crude_dispatch
+
+_Crudify = make_dataclass('_Crudify', [(p.name, p.kind, p.default) for p in Sig(prepare_for_crude_dispatch).params[1:]])
+
+class Crudify(_Crudify):
+    def __call__(self, func):
+        return prepare_for_crude_dispatch(func, **vars(self))
+```
+
+## Embodiment and state
+
+For all of this think of several concrete use cases:
+* I have two dropdown elements called A and B: A's options are the keys of a mall, and B's options are the keys of the store selected in A.
+* My GUI experience to select something from a store is as follows: I see a table with information about all the keys of the store, and if I select a row of the store, I see a preview of the value behind it.
+* I specify my sample rate once (in a specific form that deals with defaults, or simply in any form asking me for a sample rate) and all future forms use that same sample rate as their default (over-writable or not) value
+
+[embody](https://github.com/i2mint/embody) is meant to be a package that offers a generalization of [formatted strings](https://docs.python.org/3/library/string.html#format-string-syntax). That is, being able to make a templated objects of any type (not just strings). 
+Consider the possibilities when used recursively. 
+
+`embody`, or at least the problem pattern it's meaning to cover, is related to `front` in that some elements (as well as their parents and children) can be not-fully-specified, but become so by injecting information on the context. 
+
+One old (2020!) issue, called [Stateful operations](https://github.com/i2mint/py2dash/issues/7), has basically resulted in [crude.py](https://github.com/i2mint/front/blob/1ebe563c3fe7423faee23f21a4deb1268711cd1c/front/crude.py).
+I closed that issue now, with a few comments.
+
+[Notes on input and output translation](https://github.com/i2mint/py2dash/wiki/Notes-on-input-and-output-translation) is another related old wiki (also 2020, but updated Jan 2021) to check-out in this context.
+
+The use of state to communicate (data bind?) between elements (whether with crude, or other state mechanisms) can lead the user to create buggy apps. Some scope management is needed. On this subject, see: 
+* [Complex resolution of element values](https://github.com/i2mint/front/issues/10)
+* [Scoped access](https://github.com/i2mint/front/issues/6)
+
+
 # TW 2022-03-23
 
 Let's write a use case with a minimal `store_here = do_this(with_this, and_this,...)` language:
