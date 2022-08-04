@@ -2,17 +2,7 @@
 
 ## proposal for user friendly crudify layer
 
-```python
-from dataclasses import dataclass, make_dataclass
-from i2 import Sig
-from front.crude import prepare_for_crude_dispatch
-
-_Crudify = make_dataclass('_Crudify', [(p.name, p.kind, p.default) for p in Sig(prepare_for_crude_dispatch).params[1:]])
-
-class Crudify(_Crudify):
-    def __call__(self, func):
-        return prepare_for_crude_dispatch(func, **vars(self))
-```
+Moved to [this issue](https://github.com/i2mint/front/issues/21).
 
 ## Embodiment and state
 
