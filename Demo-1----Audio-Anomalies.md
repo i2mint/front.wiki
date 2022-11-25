@@ -1,5 +1,7 @@
 # Add short description (TODO: for Sylvain)
 
+This gallery of images demos how the [app4_drill](https://github.com/otosense/plunk/blob/e522999ca1d43501288eeb06cf4caefffc2707fd/plunk/sb/front_demo/user_story1/apps/app4_drill.py#L1-L0) works.
+
 ## Uploading the sound
 <html>
 
