@@ -1,4 +1,4 @@
-# Add short description (TODO: for Sylvain)
+# Add short description 
 
 This gallery of images demos how the [app4_drill](https://github.com/otosense/plunk/blob/e522999ca1d43501288eeb06cf4caefffc2707fd/plunk/sb/front_demo/user_story1/apps/app4_drill.py#L1-L0) works.
 
@@ -25,6 +25,15 @@ This gallery of images demos how the [app4_drill](https://github.com/otosense/pl
 <p><img src="uploads/make_pipeline.png" alt="make pipeline" width="60%" ></p>
 </body>
 </html>
+
+## Visualize pipeline 
+<html>
+
+<body>
+<p><img src="uploads/pipeline_visualization.png" alt="pipeline_visualization" width="60%" ></p>
+</body>
+</html>
+
 
 ## Learn a model
 <html>
