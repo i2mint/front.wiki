@@ -9,5 +9,5 @@
 * component for stores (be able to switch from local to s3 file system easily)
 * Would be good to have sr of uploaded sounds (useful information for choosing chk_size)
   * In general: Want store element metadata
-* A python object (or a few) for segmentation based on a (mono-dimension) sequence of scores. Also one or several front/ui components for it.
+* A python object (or a few) for segmentation based on a (mono-dimension) sequence of scores. Also one or several front/ui components for it. This is an instance of smart chunker (really "segmenter").
 
