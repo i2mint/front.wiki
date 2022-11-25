@@ -1,9 +1,9 @@
 * practice audio ML app making and highlight pain points
+* short language for configs (towards configuration approach)
 * Have a DAG version of `ParametrizedPipe` (to use in app4_drill for example)
 * repair output of bulk crudifier
 * move audio ML components to `know` (for now)
 * generalize bulk crudifier (using `i2.wrapper`?)
-* short language for configs (towards configuration approach)
 * component for stores (be able to switch from local to s3 file system easily)
 * Would be good to have sr of uploaded sounds (useful information for choosing chk_size)
   * In general: Want store element metadata
