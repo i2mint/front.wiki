@@ -1,3 +1,7 @@
+* repair output of bulk crudifier
+* generalize bulk crudifier (using `i2.wrapper`?)
+* component for stores (be able to switch from local to s3 file system easily)
+* practice audio ML app making and highlight pain points
 * Would be good to have sr of uploaded sounds (useful information for choosing chk_size)
   * In general: Want store element metadata
 * Be able to remove args easily (especially free args of partials)
