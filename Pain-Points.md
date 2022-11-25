@@ -1,4 +1,8 @@
 * practice audio ML app making and highlight pain points
+  * build up app adding functionality
+  * dual: start from fully-functional app and cut down, hide controls etc.
+  * change aspects (storage backend and format, visualization defaults, add factories)
+  * key filter maker (with feedback)
 * Be able to remove args easily (especially free args of partials)
   * Extend `FactoryFunc` to do this? (Note: we already have a partial extension (partialx))
 * short language for configs (towards configuration approach)
