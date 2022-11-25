@@ -24,3 +24,26 @@
 </body>
 </html>
 
+## Learn a model
+<html>
+
+<body>
+<p><img src="uploads/learn_model.png" alt="learn_model" width="60%" ></p>
+</body>
+</html>
+
+## Apply a model
+<html>
+
+<body>
+<p><img src="uploads/apply_model.png" alt="apply_model" width="60%" ></p>
+</body>
+</html>
+
+## Visualize predict scores 
+<html>
+
+<body>
+<p><img src="uploads/score_visualization.png" alt="score_visualization" width="60%" ></p>
+</body>
+</html>
