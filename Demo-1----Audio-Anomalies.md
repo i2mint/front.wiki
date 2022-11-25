@@ -3,6 +3,8 @@
 This gallery of images demos how the [app4_drill](https://github.com/otosense/plunk/blob/e522999ca1d43501288eeb06cf4caefffc2707fd/plunk/sb/front_demo/user_story1/apps/app4_drill.py#L1-L0) works.
 
 ## Uploading the sound
+* User navigates to a folder, selects several files to build a model from (and saves as "normal_sound" for example)
+* User navigates to a folder, selects several files to use as test
 <html>
 
 <body>
@@ -11,6 +13,10 @@ This gallery of images demos how the [app4_drill](https://github.com/otosense/pl
 </html>
 
 ## Making a step for the pipeline
+* User selects "chunker", inputs the chunksize and saves as "chunker"
+* User selects "featurizer", inputs the chunksize and saves as "featurizer"
+
+
 <html>
 
 <body>
@@ -19,6 +25,7 @@ This gallery of images demos how the [app4_drill](https://github.com/otosense/pl
 </html>
 
 ## Make a pipeline from the steps
+* User selects in order the steps to make a pipeline
 <html>
 
 <body>
