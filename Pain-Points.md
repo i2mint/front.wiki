@@ -7,7 +7,7 @@
   * Extend `FactoryFunc` to do this? (Note: we already have a partial extension (partialx))
 * short language for configs (towards configuration approach)
 * Have a DAG version of `ParametrizedPipe` (to use in app4_drill for example)
-* repair output of bulk crudifier
+* repair output of bulk crudifier (no need to repair -- wasn't broken: Wasn't entering a name in save_name)
 * move audio ML components to `know` (for now)
 * generalize bulk crudifier (using `i2.wrapper`?)
 * component for stores (be able to switch from local to s3 file system easily)
